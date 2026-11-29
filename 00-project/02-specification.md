@@ -141,7 +141,7 @@ A **Kötelező** prioritás a végtermékhez szükséges elemet jelöl, az **Aj�
 | Gyakorlásba csak jóváhagyott kérdés kerül, az állapot csak az életciklus-diagram szerint változhat. | Hibás vagy elavult kérdés nem jut el a felhasználóhoz. |
 | A tulajdonos nyilvános kérdésbankjába csak az általa jóváhagyott kérdés kerülhet. | A nyilvános tartalomért a tulajdonos felel. |
 | Egy gyakorlósor egyetlen tananyagból áll, de több fejezetet is lefedhet. A tananyag és a tanuló saját bővítménye egy tananyagnak számít. | Értelmezhető haladáskövetés. |
-| A megosztott tananyagot a tanuló csak saját bővítménnyel egészítheti ki, az eredetit nem módosíthatja. A bővítményre ugyanaz a kérdésgenerálás, jóváhagyás és érvénytelenítés vonatkozik, és a bővített tananyag nem osztható tovább. | Az eredeti szerzőség megmarad, a továbbosztás szabályai későbbre maradnak. |
+| A megosztott tananyagot a tanuló csak saját bővítménnyel egészítheti ki, az eredetit nem módosíthatja. A bővítményre ugyanaz a kérdésgenerálás, jóváhagyás és érvénytelenítés vonatkozik, és a bővített tananyag nem osztható tovább. | Az eredeti szerzőség megmarad. A továbbosztás szerzői jogi kockázata miatt nem része a projektnek. |
 | A bemenetet mindig konverter alakítja a belső formátumra. | Új formátum a többi modul módosítása nélkül felvehető. |
 | A rövid válaszos kérdésnek kötelező referencia-válasza és rubricja van. Az értékelés bizonytalan, ha a független pontozások eltérnek, vagy a pontszám a megfelelési határ közelébe esik. | Az LLM saját magabiztossága nem megbízható. |
 | A gyakorlósor eltárolja a seedet, a paramétereket és a kérdésazonosítókat. | Reprodukálhatóság későbbi változás után is. |
@@ -149,7 +149,40 @@ A **Kötelező** prioritás a végtermékhez szükséges elemet jelöl, az **Aj�
 
 ## 5. Felhasználói felület és munkafolyamat
 
-A felület jelenleg demó jellegű tervezet, a pontos képernyőket a 2. prezentációig wireframe-ek vagy prototípus formájában dolgozom ki. Az elképzelés egy reszponzív webes felület öt menüponttal (Könyvtár, Tanulás, Gyakorlás, Haladás, Felülvizsgálat). A legfontosabb képernyő a jóváhagyási nézet, ahol a kérdés és a hivatkozott forrásrészlet egymás mellett látható. 
+A felület egy reszponzív webes alkalmazás. A bal oldali menü pontjai a Könyvtár, a Dokumentumok (a feltöltött dokumentumok egyben), a Tanulás, a Gyakorlás, a Haladás és a Felülvizsgálat. A fejlécben kenyérmorzsa mutatja az aktuális helyet, mellette a kereső, az értesítések és a profil található. A legfontosabb képernyő a jóváhagyási nézet, ahol a kérdés és a hivatkozott forrásrészlet egymás mellett látható. A gyakorlás fókusznézetben fut menü és oldalsáv nélkül, hogy semmi ne terelje el a figyelmet a kérdésről.
+
+#### Főképernyő (Könyvtár)
+
+Az alábbi vázlat csak minta és kezdeti terv, a végleges felület a megvalósítás során alakul ki. Jelmagyarázat: `(!)` az értesítések, `(P)` a profil, `>` az aktív menüpont.
+
+```text
++-----------------------------------------------------------------------------------------+
+| [ Logó / név ]       | < >  Könyvtár           [ Keresés a tananyagok... ] (!) (P)      |
++----------------------+------------------------------------------------------------------+
+| MENÜ                 | +-------------------------------------------------------------+  |
+| > Könyvtár           | | Folytatás · 3. fejezet                                      |  |
+|   Dokumentumok       | | ADATBÁZISOK 2                                               |  |
+|   Tanulás            | | Következő: Kulcsok és megszorítások                         |  |
+|   Gyakorlás          | | [##################----------]  65%                         |  |
+|                      | | [ Tanulás folytatása ]                                      |  |
+| ÁTTEKINTÉS           | +-------------------------------------------------------------+  |
+|   Haladás            |                                                                  |
+|   Felülvizsgálat (4) | Tananyagaim                                   [ + Új tananyag ]  |
+|                      | +-------------+ +-------------+ +-------------+ +-------------+  |
+| ÁLTALÁNOS            | |Adatbázisok 2| |Programozás  | |Operációs    | |Számítógép-  |  |
+|   Beállítások        | |             | |             | |rendszerek   | |architektúrák|  |
+|   Kijelentkezés      | |Privát       | |Nyilvános    | |Nyilvános    | |Nyilvános    |  |
+|                      | |Saját        | |Kiss A.      | |Saját        | |Tóth B.      |  |
+|                      | |[#######----]| |[###--------]| |[#########--]| |[#----------]|  |
+|                      | +-------------+ +-------------+ +-------------+ +-------------+  |
+|                      |                                                                  |
+|                      | Legutóbbi gyakorlások                                            |
+|                      |   3. fejezet (Adatbázisok 2) ............................. 8/10  |
+|                      |   Rekurzió (Programozás) ................................. 6/10  |
+|                      |   Ütemezés (Operációs rendszerek) ........................ 9/10  |
+|                      |   Gyorsítótárak (Számítógép-architektúrák) ............... 5/10  |
++----------------------+------------------------------------------------------------------+
+```
 
 ## 6. Nem funkcionális követelmények
 
@@ -167,18 +200,28 @@ A felület jelenleg demó jellegű tervezet, a pontos képernyőket a 2. prezent
 
 | Kérdés / kockázat | Hatás | Felelős | Feloldás / döntés |
 | --- | --- | --- | --- |
-| 1. Mekkora legyen egy részlet, és mi alapján bontsuk tovább a hosszú fejezeteket? | A kérdésgenerálás és a visszakeresés pontossága. | Szerző | Javaslat: fejezetenként, a hosszú szakaszokat bekezdéshatáron bontva, felső méretkorláttal. |
+| 1. Mekkora legyen egy részlet, és mi alapján bontsuk tovább a hosszú fejezeteket? | A kérdésgenerálás és a visszakeresés pontossága. | Szerző | Döntés: fejezetenként, a hosszú szakaszokat bekezdéshatáron bontva, kb. 300–600 tokenes célmérettel, átfedés nélkül (lásd 8. fejezet). A méret a mérések alapján hangolható. |
 | 2. Mi legyen a ráépülő kérdésbankokkal és bővítményekkel, ha a tulajdonos visszavonja a megosztást? | A tanulók elveszíthetik a kérdéseiket és a jegyzeteiket. | Szerző, témavezető | Javaslat: megtartják az utolsó verziót, de újat nem kapnak. |
 | 3. Hová kapcsolódik egy bővítmény az eredeti tananyagon belül, és mi történik vele, ha az eredeti fejezet megszűnik? | A bővítmény elhelyezése és érvényessége. | Szerző | Javaslat: a bővítmény fejezethez kapcsolódik, megszűnt fejezetnél a tananyag végére kerül, és a tanuló értesítést kap. |
-| 4. Melyik nyelvi modellt használjuk? | Magyar nyelvi minőség, strukturált kimenet. | Szerző | A prototípusban több modell kipróbálása után dől el. |
+| 4. Melyik nyelvi modellt használjuk? | Magyar nyelvi minőség, strukturált kimenet. | Szerző | Jelöltek egy Claude modell és a DeepSeek V4-Pro. A prototípusban egy fejezeten mért magyar minőség, sémahelyesség és késleltetés alapján dől el. |
 | 5. Hogyan mérjük a közel azonos kérdéseket, és mekkora legyen a küszöb? | Duplikátumszűrés és ismétlődés mérése. | Szerző | Javaslat: determinisztikus szöveghasonlóság, a küszöb kézzel jelölt párokon hangolva. |
 | 6. Hogyan mérjük az AI-értékelés bizonytalanságát? | A felülvizsgálati jelzés megbízhatósága. | Szerző | Javaslat: több független pontozás, eltérési küszöb és a megfelelési határ körüli sáv. |
+| 7. Továbbosztható-e a saját jegyzetekkel bővített tananyag? | A megosztási és szerzőségi szabályok, az adatmodell. | Szerző | Döntés: nem osztható tovább, mert a más szerzők tartalmát vegyítő továbbosztás szerzői jogi kockázatot jelentene. A továbbosztás nem része a projektnek. |
+| 8. A DeepSeek Harness vagy saját AI-réteg legyen az elsődleges? | Stabilitás, fejlesztési idő. | Szerző, témavezető | Javaslat: saját réteg Vercel AI SDK-val, a Harness kísérleti adapterként. |
 
 ## 8. Kezdeti technikai javaslat
 
 ### Javasolt megoldás
 
 Egyetlen SvelteKit alkalmazás. A tartományi mag tiszta TypeScript modul, amely a konverziót, a darabolást, az állapotátmeneteket, az érvénytelenítést, a forráshivatkozás ellenőrzését, a duplikátumszűrést, a seedelt összeállítást és a feleletválasztós értékelést végzi. Erre épül a szerveroldali réteg (Zod, Prisma, jogosultság, visszakeresés, AI-réteg) és a Svelte kliens. Az értékelési szkript ugyanazt a magot és AI-réteget használja.
+
+### A RAG menete
+
+A kérdésgenerálásnál a felhasználó fejezeteket választ, nem keresőkérdést ad meg, ezért a visszakeresés a kiválasztott részletekből indul. A rendszer a kiválasztott fejezetekből seed alapján, a lefedettséget figyelembe véve célrészleteket választ, és minden kérdés egy célrészlethez készül. RAG módban a modell a célrészlet mellé a szomszédos részleteket és a tananyag többi, tartalmilag hasonló részletét kapja kontextusként. Teljes dokumentumos módban ugyanarra a célrészletre a teljes tananyag a kontextus. A két mód így csak a kontextusban tér el, ami tisztán összehasonlíthatóvá teszi őket.
+
+A darabolás elsődleges határa a fejezet. A hosszú szakaszokat a rendszer bekezdéshatáron bontja tovább, nagyjából 300–600 tokenes célmérettel és felső korláttal. A részletek között nincs átfedés, mert a részlet a hivatkozás egysége, és átfedésnél nem lenne egyértelmű a forrás. A pontos méretet a mérések alapján hangolom.
+
+A visszakeresés PostgreSQL-en belül történik. A szöveges keresés (`tsvector`, magyar szótövezéssel) a pontos szakkifejezéseket találja meg, a pgvector-alapú szemantikus keresés a jelentésbeli hasonlóságot. A két találati listát Reciprocal Rank Fusion fésüli össze. A szöveges keresés a szomszédos részletekkel Kötelező, a beágyazás (embedding) és a hibrid összefésülés Ajánlott, és harmadik változatként a kutatási összehasonlításba is bekerülhet.
 
 ### Kutatási kérdések
 
@@ -195,8 +238,8 @@ Egyetlen SvelteKit alkalmazás. A tartományi mag tiszta TypeScript modul, amely
 | Alkalmazás | SvelteKit, TypeScript | Egy kódbázis, később Capacitorral natív alkalmazás | A natív apphoz a logikát API-végpontokon is elérhetővé kell tenni. |
 | Adat és hitelesítés | PostgreSQL, Prisma, Zod, Better Auth | Típusos, validált adatfolyam és kész bejelentkezés | — |
 | Konverzió | Saját konverter-interfész, először .txt | Formátumonként bővíthető | A belső formátum szerkezete. |
-| Visszakeresés | PostgreSQL szöveges keresés, szükség esetén pgvector | Nem kell külön szolgáltatás | Magyar szótövezés minősége. |
-| AI | DeepSeek Harness, Zod-validált kimenet | A témavezető javaslata | A nyelvi modell a későbbiekben kerül kiválasztásra. A keretrendszer fejlesztői előzetes változat, tartalék a Vercel AI SDK. |
+| Visszakeresés | PostgreSQL szöveges keresés, kiegészítve pgvectorral és Reciprocal Rank Fusionnel | Nem kell külön szolgáltatás, a pontos és a jelentésbeli egyezés is lefedett | Magyar szótövezés minősége, a beágyazási modell kiválasztása. |
+| AI | Saját, vékony AI-réteg (`LlmProvider` interfész), első megvalósítás a Vercel AI SDK-val, Zod-validált kimenettel | Az alkalmazásnak egyszeri, strukturált kimenetű hívások kellenek, ágensciklus nem. A modell és a keretrendszer cserélhető marad. | A DeepSeek Harness (a témavezető javaslata) ágensfuttató környezet, fejlesztői előzetes változat, visszafelé nem kompatibilis változásokkal, ezért kísérleti adapterként tervezem. Modelljelöltek egy Claude modell és a DeepSeek V4-Pro, a döntés a prototípus mérése után születik. |
 | Tesztelés és futtatás | Vitest, Playwright, Docker Compose | Determinisztikus tesztek, reprodukálható környezet | — |
 
 ### Kezdeti architektúravázlat
@@ -207,17 +250,151 @@ flowchart LR
   UI --> S[SvelteKit szerver + Zod]
   S --> CORE[Tartományi mag]
   CORE --> CONV[Konverterek]
-  S --> AI[AI-réteg - DeepSeek Harness] --> EXT[Külső LLM API]
+  S --> R[Visszakeresés - FTS + pgvector] --> P
+  S --> AI[AI-réteg - LlmProvider] --> EXT[Külső LLM API]
   S --> P[Prisma] --> D[(PostgreSQL)]
   EV[Értékelési szkript] --> CORE
   EV --> AI
 ```
 
+### Kezdeti adatmodell
+
+Az adatmodell középpontjában a tananyag verziózott szerkezete áll, mert erre épül a forráskötés és az érvénytelenítés. Minden kérdés egy konkrét verziójú részlethez kötődik, a gyakorlás és a generálás pedig minden olyan adatot eltárol, amely az eredmény reprodukálásához szükséges. Az ábra csak a legfontosabb mezőket mutatja, a hitelesítés táblái a Better Auth sémájából származnak.
+
+```mermaid
+erDiagram
+  User ||--o{ Material : "tulajdonol"
+  User ||--o{ LibraryEntry : "könyvtár"
+  Material ||--o{ LibraryEntry : "szerepel"
+  Material ||--o{ MaterialVersion : "verziók"
+  Material |o--o{ Material : "bővítmény"
+  MaterialVersion ||--o{ Chapter : "fejezetek"
+  Chapter ||--o{ Chunk : "részletek"
+  User ||--o{ QuestionBank : "gazda"
+  Material ||--o{ QuestionBank : "ráépül"
+  QuestionBank ||--o{ Question : "tartalmaz"
+  Chunk ||--o{ Question : "forrás"
+  GenerationRun ||--o{ Question : "létrehozta"
+  User ||--o{ ExerciseSet : "gyakorol"
+  Material ||--o{ ExerciseSet : "témája"
+  ExerciseSet ||--o{ ExerciseItem : "elemek"
+  Question ||--o{ ExerciseItem : "szerepel"
+  ExerciseItem ||--o| Answer : "válasz"
+  Question ||--o{ Report : "jelentés"
+  User ||--o{ Notification : "értesítés"
+
+  Material {
+    uuid id PK
+    uuid ownerId FK
+    enum visibility
+    uuid currentVersionId FK
+    uuid baseMaterialId FK "bővítménynél"
+  }
+  MaterialVersion {
+    uuid id PK
+    uuid materialId FK
+    int versionNo
+    enum status
+  }
+  Chapter {
+    uuid id PK
+    uuid versionId FK
+    int ordinal
+    string title
+  }
+  Chunk {
+    uuid id PK
+    uuid chapterId FK
+    string key
+    int ordinal
+    text text
+    string contentHash
+    tsvector tsv
+    vector embedding "opcionális"
+  }
+  LibraryEntry {
+    uuid userId FK
+    uuid materialId FK
+  }
+  QuestionBank {
+    uuid id PK
+    uuid userId FK "userId+materialId egyedi"
+    uuid materialId FK
+  }
+  Question {
+    uuid id PK
+    uuid bankId FK
+    uuid chunkId FK
+    string chunkHash
+    enum type
+    text stem
+    json options
+    string correctAnswer
+    text referenceAnswer
+    json rubric
+    enum difficulty
+    enum status
+    json aiOriginal
+    string duplicateGroup
+    uuid generationRunId FK
+  }
+  GenerationRun {
+    uuid id PK
+    enum mode "FULL vagy RAG"
+    string model
+    string promptVersion
+    int tokens
+    int latencyMs
+    json rawOutput
+  }
+  ExerciseSet {
+    uuid id PK
+    uuid userId FK
+    uuid materialId FK
+    string seed
+    json params
+  }
+  ExerciseItem {
+    uuid setId FK
+    uuid questionId FK
+    int ordinal
+  }
+  Answer {
+    uuid id PK
+    uuid itemId FK
+    text response
+    float score
+    json aiScores
+    boolean needsReview
+  }
+  Report {
+    uuid id PK
+    uuid questionId FK
+    enum type
+  }
+  Notification {
+    uuid id PK
+    uuid userId FK
+    enum type
+  }
+```
+
+**Forráskötés.** A kérdés nem a tananyagra, hanem egy adott verzió adott részletére hivatkozik, és a részlet tartalom-hash-ét is eltárolja. Így később is ellenőrizhető, hogy a kérdés pontosan melyik szövegből készült, és az a szöveg változott-e azóta.
+
+**Érvénytelenítés.** Új verzió jóváhagyásakor a rendszer a részleteket a kulcsuk alapján párosítja az előző verzióval. Azonos hash esetén a kérdés automatikusan átkerül az új részletre, eltérő hash esetén `NEEDS_REVIEW` állapotba kerül, a megszűnt részlet kérdései pedig `INVALID` állapotúak lesznek. Ez minden olyan kérdésbankban megtörténik, amely az adott tananyagra épül.
+
+**Bővítmény.** A tanuló saját bővítménye maga is egy Material, amely a `baseMaterialId` mezővel az eredetire mutat. Ezért a darabolás, a generálás és az érvénytelenítés külön logika nélkül rá is működik, az eredeti tananyag pedig változatlan marad.
+
+**Reprodukálhatóság.** A gyakorlósor eltárolja a seedet, a paramétereket és a kiválasztott kérdéseket a sorrendjükkel együtt. A generálási futás a módot, a modellt, a promptverziót és a nyers kimenetet rögzíti, így a kutatási mérések a mentett kimenetekből is megismételhetők.
+
+**Haladás.** A haladás külön tábla helyett az Answer rekordokból számolódik tananyagonként és fejezetenként. Ha ez lassúnak bizonyul, később gyorsítótárazó tábla vehető fel. A bővítmény fejezethez kötésének módja a 3. nyitott kérdés döntésétől függ.
+
 ### Megvalósíthatóság és technikai kockázatok
 
 | Kockázat / feltételezés | A 2. félévre tervezett validáció | Tartalék megközelítés |
 | --- | --- | --- |
-| A DeepSeek Harness stabilan működik a kiválasztott modellel és strukturált kimenettel. | Korai prototípus egy generálási folyamattal. | Vercel AI SDK. |
+| A kiválasztott modell az AI-rétegen keresztül stabilan ad strukturált kimenetet. | Korai prototípus egy generálási folyamattal, a jelölt modellek összevetésével. | Másik modell ugyanazon az interfészen. A DeepSeek Harness kísérleti adapterként kipróbálható. |
+| A magyar szótövezés és a beágyazás elég jó visszakeresést ad. | Kézzel jelölt releváns részletpárokon mért találati pontosság. | Csak szomszédos részletek és szöveges keresés. |
 | Az LLM sémahelyes magyar kérdéseket ad, helyes részlethivatkozással. | Mérés egy fejezeten. | Szigorúbb prompt, a részletek egyértelmű azonosítása a promptban. |
 | A részletek két verzió között megbízhatóan párosíthatók. | Tipikus módosítások utáni érvénytelenítés ellenőrzése. | Szöveghasonlóság alapú párosítás. |
 | Egy megosztott tananyag módosítása sok kérdésbankot érint. | Érvénytelenítési idő mérése több felhasználóval. | Háttérfeladatban futó érvénytelenítés. |
