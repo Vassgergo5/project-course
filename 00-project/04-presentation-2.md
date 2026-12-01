@@ -92,7 +92,7 @@ flowchart LR
 <!-- @space -->
 
 <!-- @color gray -->
-- Csak jóváhagyott darabolásból generálható kérdés
+- Csak a darabolás jóváhagyása után generálható kérdés
 - Minden kérdés egy tananyagrészletre hivatkozik
 - Gyakorlósorba csak jóváhagyott kérdés kerül
 - Azonos seed és állapot mellett azonos gyakorlósor készül
@@ -116,7 +116,6 @@ flowchart LR
   UI["<b>Frontend</b><br/>Svelte UI"] --> S["<b>Backend</b><br/>SvelteKit szerver<br/>Zod, Better Auth"]
   S --> RET["<b>Backend</b><br/>Visszakeresés"] --> PR["<b>Adatréteg</b><br/>Prisma ORM"] --> DB[("<b>Adatbázis</b><br/>PostgreSQL<br/>+ pgvector")]
   S --> L
-  EV["<b>Mérés</b><br/>Értékelési szkript"] --> L
   subgraph L[" "]
     direction LR
     MAG["<b>Backend</b><br/>Tartományi mag"]
@@ -199,7 +198,7 @@ flowchart TB
 | Nem a forrásból válaszolható | Forrás + kézi jóváhagyás   |
 | Pontatlan AI-pontozás     | Rubric, felülvizsgálati jelzés |
 | Gyenge magyar keresés     | Hibrid keresés, mérés         |
-| Instabil Harness          | Cserélhető AI-réteg           |
+| Túl egyszerű kérdések     | Nehézségi szintek, kézi javítás, mérés |
 
 <!-- @space -->
 ---
@@ -234,12 +233,12 @@ flowchart TB
 <!-- @space -->
 
 <!-- @color gray -->
-| Nyitott kérdések            | Következő lépések               |
-| --------------------------- | ------------------------------- |
-| Harness vagy saját AI-réteg | Prisma séma az adatmodellből    |
-| AI-pontozás célértéke       | Tesztkészlet 2–3 jegyzetből     |
-| Visszavont megosztás hatása | AI-prototípus, két modell mérése |
-| Duplikátumszűrés küszöbe    | Issue-k mérföldkövenként        |
+| Nyitott kérdések            | Következő lépések                   |
+| --------------------------- | ----------------------------------- |
+| Harness vagy saját AI-réteg | Prisma séma az adatmodellből        |
+| AI-pontozás célértéke       | Darabolás és konverter prototípusa  |
+| Visszavont megosztás hatása | AI-prototípus, két modell mérése    |
+| Duplikátumszűrés küszöbe    | Prompt és Zod-séma első változata   |
 
 <!-- @space -->
 ---
